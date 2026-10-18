@@ -68,9 +68,9 @@ Nos serviços web e no aplicativo, as funções cobertas devolvem o erro `course
 
 ## 7. Problemas comuns
 
-| Sintoma | Causa provável |
+| Sintoma | Causa provável e o que o plugin faz |
 |---|---|
 | `edit.php` ou `blocked.php` com erro fatal | Plugin instalado como link simbólico; instale uma cópia real |
-| Gestor não consegue ver o curso fechado | Falta a capability `bypass` (a configuração continua acessível) |
-| Salvar falha com a regra ativa | Nenhum intervalo válido informado |
-| Horário errado para o aluno | Confira o fuso configurado no curso |
+| Gestor não vê o conteúdo do curso fechado | Ele tem `manage` mas não `bypass`. A página de configuração mostra um aviso explicando isso; a configuração continua acessível |
+| Salvar falha com a regra ativa | Nenhum intervalo preenchido. O erro aparece junto dos campos de intervalo e orienta a adicionar um intervalo ou desmarcar a restrição |
+| Horário errado ou confuso para o aluno | A página de bloqueio e a de configuração mostram o **horário atual no fuso do curso**; confira se o fuso configurado é o esperado |
