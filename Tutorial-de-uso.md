@@ -5,9 +5,8 @@ Plugin `local_sis_courseschedule` (versão 0.1.0, **alpha**) para Moodle 4.5 a 5
 ## 1. Instalação
 
 1. Copie a pasta do plugin para `local/sis_courseschedule` na raiz do Moodle. Em instalações com diretório `public/`, o destino é `public/local/sis_courseschedule`.
-2. Use uma **cópia real** da pasta. Um link simbólico para fora da árvore do Moodle pode impedir `edit.php` e `blocked.php` de localizar o `config.php`.
-3. Acesse **Administração do site > Notificações** e conclua a atualização.
-4. Requisito: PHP compatível com a sua versão do Moodle (8.1+ no 4.5; 8.2+ no 5.0 e 5.1; 8.3+ no 5.2 e 5.3).
+2. Acesse **Administração do site > Notificações** e conclua a atualização.
+3. Requisito: PHP compatível com a sua versão do Moodle (8.1+ no 4.5; 8.2+ no 5.0 e 5.1; 8.3+ no 5.2 e 5.3).
 
 ## 2. Configurar os horários de um curso
 
