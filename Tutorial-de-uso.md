@@ -1,6 +1,6 @@
 # Tutorial de uso — Horários de acesso ao curso
 
-Plugin `local_sis_courseschedule` (versão 0.1.0, **alpha**) para Moodle 4.5 a 5.3. Bloqueia temporariamente o acesso **online** a cursos selecionados fora dos horários configurados, sem alterar matrículas, notas ou progresso.
+Plugin `local_sis_courseschedule` (versão 0.2.0, **alpha**) para Moodle 4.5 a 5.3. Bloqueia temporariamente o acesso **online** a cursos selecionados fora dos horários configurados, sem alterar matrículas, notas ou progresso.
 
 ## 1. Instalação
 
@@ -12,23 +12,37 @@ Plugin `local_sis_courseschedule` (versão 0.1.0, **alpha**) para Moodle 4.5 a 5
 
 1. Abra o curso com uma conta que tenha a permissão de gestão.
 2. Nas configurações do curso, clique em **Horários de acesso**. Endereço direto: `/local/sis_courseschedule/edit.php?courseid=ID_DO_CURSO`.
-3. Marque **Ativar** e escolha o **fuso horário** do curso (por exemplo, `America/Fortaleza`).
-4. Informe os dias e os intervalos permitidos. Use **Adicionar mais intervalos** para incluir outras linhas.
-5. Salve. A regra vale a partir das próximas requisições.
+3. Marque **Restringir o acesso aos horários programados** (sem isso a regra fica guardada, mas o acesso segue liberado) e escolha o **fuso horário** do curso (por exemplo, `America/Fortaleza`).
+4. Na grade **Horários permitidos**, marque os períodos em que o curso fica aberto (veja abaixo).
+5. Clique em **Salvar alterações**. Você volta para a página do curso, com a confirmação do horário salvo. A regra vale a partir das próximas requisições.
 
-### Regras dos intervalos
+### Como usar a grade semanal
+
+A grade tem os dias da semana nas colunas e linhas de 30 minutos.
+
+- **Permitir horários:** clique e arraste sobre as células de um dia. Os horários permitidos ficam em azul.
+- **Remover horários:** comece o arraste sobre uma célula azul.
+- **Ajuste fino:** a lista **Períodos permitidos**, abaixo da grade, mostra cada período com início e término editáveis em `HH:MM` e o botão **Remover**. Ela também é a alternativa para uso pelo teclado.
+- **Adicionar período:** escolha o dia e clique em **Adicionar período (08:00-12:00)**; depois ajuste os horários na lista.
+- **Copiar segunda-feira para terça a sexta:** replica os períodos de segunda nos dias úteis.
+- **Limpar semana:** remove todos os períodos.
+- **Celular:** um toque marca ou desmarca uma célula de 30 minutos; use a lista para minutos exatos.
+
+Exemplo: acesso de segunda a sexta, das 08:00 às 12:00 e das 14:00 às 18:00. Arraste esses dois blocos na segunda-feira e use **Copiar segunda-feira para terça a sexta**.
+
+### Regras dos períodos
 
 - O início é inclusivo e o término é exclusivo: `08:00–18:00` permite às 08:00 e bloqueia às 18:00.
-- Dias sem intervalo ficam **fechados**.
-- É possível usar vários intervalos no mesmo dia, sem sobreposição.
+- Dias sem período ficam **fechados**.
+- É possível ter vários períodos no mesmo dia; períodos que se tocam ou se sobrepõem são unidos.
 - `24:00` só pode ser usado como término.
-- Horários que atravessam a meia-noite devem ser divididos em duas linhas, uma em cada dia.
+- Períodos que atravessam a meia-noite devem ser divididos em dois, um em cada dia (segunda 22:00–24:00 e terça 00:00–02:00).
 - O fuso é fixo para o curso. Mudar o fuso do perfil do aluno não altera a decisão.
-- Uma regra ativa precisa de pelo menos um intervalo válido.
+- Uma regra ativa precisa de pelo menos um período selecionado.
 
 ### Desativar a regra
 
-Desmarque **Ativar** e salve. Cursos sem regra, ou com a regra desativada, seguem o acesso normal do Moodle.
+Desmarque **Restringir o acesso aos horários programados** e salve. Cursos sem regra, ou com a regra desativada, seguem o acesso normal do Moodle.
 
 ## 3. Permissões
 
